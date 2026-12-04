@@ -87,8 +87,36 @@ footer .wrap{max-width:860px}
 </style>
 </head>
 <body>
-<style>.locked body>*:not(#gate){display:none!important}#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--red)}#gate form{background:#fff;color:#1b2026;border-radius:8px;padding:28px;width:min(100%,380px);box-shadow:0 14px 30px rgba(0,0,0,.25)}#gate h2{margin:0 0 6px;font-size:24px}#gate p{margin:0 0 16px;color:#5b636c;font-size:15px}#gate label{display:block;font-weight:600;margin-bottom:6px}#gate input{width:100%;min-height:44px;font:inherit;padding:0 12px;border:1px solid #c9c5c0;border-radius:6px;background:#fff;color:#1b2026;margin-bottom:12px}#gate input:focus-visible{outline:3px solid #0d6f78;outline-offset:2px}#gate button{width:100%}#gatem{margin:12px 0 0!important;color:#8f1d2c!important;font-weight:600;min-height:1.4em}</style>
-<div id="gate" hidden><form id="gatef"><h2>NPM Exam Prep</h2><p>Enter the password you were given to open the study tool.</p><label for="gatep">Password</label><input id="gatep" type="password" autocomplete="current-password" required><button class="pri" type="submit">Open</button><p id="gatem" role="alert"></p></form></div>
+<style>.locked body>*:not(#gate){display:none!important}
+#gate{min-height:100vh;background:var(--red);color:#fff;padding:clamp(28px,6vw,72px) max(5vw,16px);display:grid;align-items:center}
+#gate .lw{max-width:1040px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+#gate .kick{font-size:14px;font-weight:600;letter-spacing:.04em;opacity:.85;margin:0 0 12px}
+#gate h1{font-size:clamp(34px,5.2vw,56px);line-height:1.03;margin:0 0 16px;text-wrap:balance}
+#gate .sub{font-size:18px;max-width:46ch;opacity:.93;margin:0 0 22px}
+#gate ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#gate li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:16px}
+#gate li b{font-variant-numeric:tabular-nums;font-size:20px;min-width:3.2ch;text-align:right}
+#gate form{background:#fff;color:#1b2026;border-radius:8px;padding:28px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+#gate form h2{margin:0 0 6px;font-size:22px}#gate form p{margin:0 0 16px;color:#5b636c;font-size:15px}
+#gate label{display:block;font-weight:600;margin-bottom:6px}
+#gate input{width:100%;min-height:48px;font:inherit;padding:0 12px;border:1px solid #c9c5c0;border-radius:6px;background:#fff;color:#1b2026;margin-bottom:12px}
+#gate input:focus-visible{outline:3px solid #0d6f78;outline-offset:2px}#gate button{width:100%;min-height:48px}
+#gatem{margin:12px 0 0!important;color:#8f1d2c!important;font-weight:600;min-height:1.4em}
+#gate .fine{font-size:13px;opacity:.8;margin:26px 0 0;max-width:60ch}
+@media(max-width:760px){#gate .lw{grid-template-columns:minmax(0,1fr)}}</style>
+<div id="gate" hidden><div class="lw">
+<div><p class="kick">For SEAP candidates · Independent study tool</p>
+<h1>Neonatal-Perinatal Medicine exam prep</h1>
+<p class="sub">One place to study for the written exam: read, listen, drill, and sit timed practice papers that you mark against model answers.</p>
+<ul>
+<li><b>64</b><span>CPS statements condensed to what gets asked, each with an audio episode</span></li>
+<li><b>209</b><span>short-answer questions across 15 systems and three fixed papers</span></li>
+<li><b>∞</b><span>random timed exams built from the systems you choose</span></li>
+<li><b>25</b><span>worked calculations, plus the graphs you may be asked to label</span></li>
+</ul>
+<p class="fine">Practice material for self-study. These are not Royal College questions, and this site is not affiliated with the Royal College or the Canadian Paediatric Society. Your answers and scores stay in this browser.</p></div>
+<form id="gatef"><h2>Open the study tool</h2><p>Enter the password you were given.</p><label for="gatep">Password</label><input id="gatep" type="password" autocomplete="current-password" required><button class="pri" type="submit">Enter</button><p id="gatem" role="alert"></p></form>
+</div></div>
 <script>(function(){const H="2669eed5ba3a397a68b9853fc3c6e35ffb1fef5d16bc2f6077d28e879675ebd5";let ok=false;try{ok=localStorage.getItem("npmGate")===H}catch(e){}if(ok)return;document.documentElement.classList.add("locked");const g=document.getElementById("gate");g.hidden=false;document.getElementById("gatef").addEventListener("submit",async ev=>{ev.preventDefault();const m=document.getElementById("gatem");try{const v=document.getElementById("gatep").value.trim();const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("npm-prep:"+v));const hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hex===H){try{localStorage.setItem("npmGate",H)}catch(e){}document.documentElement.classList.remove("locked");g.hidden=true}else{m.textContent="That password is not right."}}catch(e){m.textContent="This browser could not check the password."}})})();</script>
 <header class="band"><div class="wrap">
   <div>
