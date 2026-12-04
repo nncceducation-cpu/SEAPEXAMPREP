@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPM Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, exam-hall precise
+   IDEA: a Royal College exam booklet with a marker's score sheet clipped to the front
+   PICTURE: the score sheet — live meters for each paper against the 70% pass line
+   COLOUR and TYPE: crimson field, white paper, ink; teal for correct; Public Sans throughout
+   LAYOUT: crimson band with title + score sheet; tab row; one calm reading column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--paper:light-dark(#f6f5f3,#1b1e21);--ink:light-dark(#1b2026,#e9eaec);
+--mute:light-dark(#5b636c,#a3abb4);--line:light-dark(#e2dfdb,#2e3338);--red:#8f1d2c;--redink:light-dark(#8f1d2c,#ff8a98);
+--teal:light-dark(#0d6f78,#5fc9d2);--tealbg:light-dark(#e5f3f4,#16302f);--warn:light-dark(#9a4a00,#ffb066);--warnbg:light-dark(#fdf0e3,#33240f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:700}
+header p{margin:0 0 8px;max-width:52ch;opacity:.92}
+.sheet{background:#fff;color:#1b2026;border-radius:6px;padding:20px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.sheet h2{font-size:15px;margin:0 0 12px;font-weight:600;color:#5b636c}
+.meter{margin:0 0 14px}.meter:last-child{margin:0}
+.meter .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.meter .lab b{font-weight:600}.meter .lab span{white-space:nowrap;color:#5b636c}
+.bar{position:relative;height:12px;background:#ece9e5;border-radius:6px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#8f1d2c;transition:width .5s}
+.bar i.ok{background:#0d6f78}
+.bar::after{content:"";position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:#1b2026}
+.passnote{font-size:13px;color:#5b636c;margin-top:12px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1040px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:14px 14px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a.on{color:var(--redink);border-color:var(--redink)}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.scroll{overflow-x:auto}
+main .wrap{max-width:860px}
+h2.t{font-size:30px;line-height:1.1;margin:0 0 10px}
+h3{font-size:20px;margin:34px 0 10px}
+.lead{color:var(--mute);margin:0 0 20px}
+.note{background:var(--warnbg);color:var(--ink);border-left:4px solid var(--warn);padding:12px 16px;border-radius:4px;margin:16px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 4px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{font-weight:600;width:28%}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+.formula{background:var(--paper);padding:14px 16px;border-radius:6px;font-size:15px}
+.formula div{margin:4px 0}
+button{font:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+button.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.bar-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px;padding:14px 16px;background:var(--paper);border-radius:6px;position:sticky;top:52px;z-index:3}
+.clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin-right:auto;white-space:nowrap}
+.clock small{font-size:13px;font-weight:500;color:var(--mute);display:block}
+.score{font-weight:700;white-space:nowrap}
+.q{border-top:2px solid var(--ink);padding:16px 0 8px;margin-top:20px}
+.q .stem{font-weight:600;margin:0 0 10px}
+.part{margin:14px 0 20px}
+.part label{display:block;margin-bottom:6px}
+.part label em{font-style:normal;color:var(--mute);white-space:nowrap}
+textarea{width:100%;min-height:84px;font:16px/1.5 inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.key{background:var(--tealbg);border-radius:6px;padding:12px 16px;margin-top:10px}
+.key p{margin:0 0 4px;font-weight:600;font-size:14px;color:var(--teal)}
+.key ul{margin:4px 0 10px;padding-left:20px}
+.mk{min-width:44px;padding:0 10px}
+.mk.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mlab{font-size:14px;color:var(--mute);margin-right:4px}
+.mcq{border-top:1px solid var(--line);padding:18px 0}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;font-weight:500;padding:10px 14px;height:auto}
+.opts button.right{background:var(--tealbg);border-color:var(--teal)}
+.opts button.wrong{background:var(--warnbg);border-color:var(--warn)}
+.exp{margin-top:10px;font-size:15px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px;padding:30px max(5vw,16px) 50px;border-top:1px solid var(--line)}
+footer .wrap{max-width:860px}
+[hidden]{display:none!important}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.bar-tools{top:50px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;width:auto}.stack td:first-child{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<style>.locked body>*:not(#gate){display:none!important}#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--red)}#gate form{background:#fff;color:#1b2026;border-radius:8px;padding:28px;width:min(100%,380px);box-shadow:0 14px 30px rgba(0,0,0,.25)}#gate h2{margin:0 0 6px;font-size:24px}#gate p{margin:0 0 16px;color:#5b636c;font-size:15px}#gate label{display:block;font-weight:600;margin-bottom:6px}#gate input{width:100%;min-height:44px;font:inherit;padding:0 12px;border:1px solid #c9c5c0;border-radius:6px;background:#fff;color:#1b2026;margin-bottom:12px}#gate input:focus-visible{outline:3px solid #0d6f78;outline-offset:2px}#gate button{width:100%}#gatem{margin:12px 0 0!important;color:#8f1d2c!important;font-weight:600;min-height:1.4em}</style>
+<div id="gate" hidden><form id="gatef"><h2>NPM Exam Prep</h2><p>Enter the password you were given to open the study tool.</p><label for="gatep">Password</label><input id="gatep" type="password" autocomplete="current-password" required><button class="pri" type="submit">Open</button><p id="gatem" role="alert"></p></form></div>
+<script>(function(){const H="2669eed5ba3a397a68b9853fc3c6e35ffb1fef5d16bc2f6077d28e879675ebd5";let ok=false;try{ok=localStorage.getItem("npmGate")===H}catch(e){}if(ok)return;document.documentElement.classList.add("locked");const g=document.getElementById("gate");g.hidden=false;document.getElementById("gatef").addEventListener("submit",async ev=>{ev.preventDefault();const m=document.getElementById("gatem");try{const v=document.getElementById("gatep").value.trim();const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("npm-prep:"+v));const hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hex===H){try{localStorage.setItem("npmGate",H)}catch(e){}document.documentElement.classList.remove("locked");g.hidden=true}else{m.textContent="That password is not right."}}catch(e){m.textContent="This browser could not check the password."}})})();</script>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Neonatal-Perinatal Medicine: Royal College exam prep</h1>
+    <p>A study guide, digests of the CPS statements, a high-yield topic map, a calculations sheet, three SAQ practice papers, 15 drills including one on CPS statements, and a single-best-answer drill. Written for SEAP candidates sitting the same exam as Canadian-trained fellows.</p>
+    <p>Type your answers, check them against the key, mark yourself, and your scores update here. Progress is saved in this browser.</p>
+  </div>
+  <div class="sheet" aria-label="Your scores">
+    <h2>Score sheet</h2>
+    <div id="meters"></div>
+    <div class="passnote">The black line marks the 70% pass standard.</div>
+  </div>
+</div></header>
+
+<nav><div class="scroll" id="tabs">
+  <a href="#guide">Study guide</a><a href="#cps">CPS statements</a><a href="#topics">Topic map</a><a href="#calc">Calculations</a><a href="#plan">12-week plan</a><a href="#exam-1">Paper 1</a><a href="#exam-2">Paper 2</a><a href="#exam-3">Paper 3</a><a href="#generate">Generate exam</a><a href="#drills">System drills</a><a href="#mcq">MCQ drill</a>
+</div></nav>
+
+<main class="band">
+<div class="wrap">
+
+<section id="v-guide">
+  <h2 class="t">Study guide</h2>
+  <p class="lead">Updated December 2026. Clinical figures reflect CPS, SOGC and NRP guidance as far as I know them. Check current statements before relying on any specific threshold or dose.</p>
+
+  <h3>Exam format and marking</h3>
+  <ul class="tight">
+    <li><b>Written SAQs.</b> The official NPM sample paper uses prompts such as “list FIVE complications of CPAP”, marked 1 mark per correct item. Some items are all-or-nothing.</li>
+    <li><b>Pass standard.</b> Royal College exams set the pass at 70% per component, after a standard-setting review by subject experts.</li>
+    <li><b>Marking.</b> Marks are given only for correct answers, and nothing is taken off for wrong ones. If you are asked for FOUR, only the first four are marked.</li>
+    <li><b>SEAP.</b> You sit the same exam as Canadian-trained fellows. Confirm your eligibility timeline with your PGME office early, as requests are not backdated.</li>
+  </ul>
+  <div class="note"><b>Still to check.</b> Get the current NPM Exam Format document from the Royal College’s Information by Discipline page. It gives the number of papers, items and timing. These practice papers are paced at 16 questions in 75 minutes, which is in line with other subspecialty SAQ papers.</div>
+
+  <h3>SAQ technique</h3>
+  <ul class="tight">
+    <li>Give exactly the number asked, with your strongest answer first.</li>
+    <li>Be specific. Write “pneumatosis intestinalis”, not “abnormal bowel gas”.</li>
+    <li>For drugs, give the dose, route and frequency. Use SI units (mmol/L, µmol/L).</li>
+    <li>Put one idea on each line, and don’t combine two answers into one bullet.</li>
+    <li>Where Canadian guidance differs from US guidance, answer with the CPS or SOGC version.</li>
+    <li>Pace yourself at about 4 to 5 minutes per multi-part question.</li>
+  </ul>
+
+  <h3>Respiratory</h3>
+  <table class="stack"><thead><tr><th>Topic</th><th>Must know</th></tr></thead><tbody>
+    <tr><td>RDS</td><td>Antenatal steroids; CPAP from birth; surfactant by INSURE or LISA; caffeine citrate 20 mg/kg load, then 5–10 mg/kg/day.</td></tr>
+    <tr><td>BPD</td><td>NICHD 2018 and Jensen 2019 definitions. Prevention: avoid intubation, volume-targeted ventilation, caffeine, selective low-dose dexamethasone (DART), prophylactic hydrocortisone (PREMILOC), vitamin A.</td></tr>
+    <tr><td>PPHN</td><td>OI = (MAP × FiO₂ × 100) ÷ PaO₂. Therapies: iNO 20 ppm, recruitment, surfactant, milrinone, sildenafil, vasopressin. Refer for ECMO if OI stays above about 40.</td></tr>
+    <tr><td>CDH</td><td>Intubate immediately with no bag-mask ventilation; gastric decompression; gentle ventilation (PIP ≤25); accept preductal SpO₂ 80–95% early on. Antenatal markers: O/E LHR, liver up, right side.</td></tr>
+  </tbody></table>
+
+  <h3>Cardiovascular</h3>
+  <table class="stack"><thead><tr><th>Topic</th><th>Must know</th></tr></thead><tbody>
+    <tr><td>PGE₁</td><td>0.01–0.05 µg/kg/min (higher if the duct is closing). Watch for apnea, fever and hypotension.</td></tr>
+    <tr><td>CCHD screen (CPS)</td><td>At ≥24 h. Pass: ≥95% in the right hand or a foot with a difference ≤3%. Fail: &lt;90% at any site. Repeat if 90–94% or the difference is &gt;3%. Often missed: coarctation, interrupted arch.</td></tr>
+    <tr><td>PDA</td><td>Ibuprofen 10 → 5 → 5 mg/kg q24h; indomethacin 0.2 mg/kg then 0.1–0.25 × 2; acetaminophen 15 mg/kg q6h. Contraindications: bleeding, platelets &lt;50, NEC, oliguria, concurrent steroids, duct-dependent lesion.</td></tr>
+  </tbody></table>
+
+  <h3>Neurology</h3>
+  <table class="stack"><thead><tr><th>Topic</th><th>Must know</th></tr></thead><tbody>
+    <tr><td>Hypothermia</td><td>≥36 weeks and ≤6 h old; CPS: (A) cord pH ≤7.0 or BD ≥16, or (B) pH 7.01–7.15 or BD 10–15.9 within 1 h with an acute perinatal event and a 10-min Apgar ≤5 or 10 min of PPV; plus (C) moderate or severe encephalopathy. Consider at 35 weeks; not under 35 weeks. Cool to 33–34 °C for 72 h, then rewarm over 6–12 h.</td></tr>
+    <tr><td>Seizures</td><td>Phenobarbital 20 mg/kg first line (NEOLEV2). Second line: levetiracetam, fosphenytoin, midazolam, lidocaine. Look for causes: HIE, stroke, hemorrhage, infection, glucose, calcium, magnesium, pyridoxine, KCNQ2.</td></tr>
+    <tr><td>IVH</td><td>Papile I–IV. Prevention: steroids, inborn delivery, delayed cord clamping, midline head, avoid swings in CO₂ and BP.</td></tr>
+  </tbody></table>
+
+  <h3>Infection</h3>
+  <table class="stack"><thead><tr><th>Topic</th><th>Must know</th></tr></thead><tbody>
+    <tr><td>HSV</td><td>Acyclovir 60 mg/kg/day IV divided q8h. Treat for 14 days for SEM disease, or 21 days for CNS or disseminated disease (repeat CSF PCR before stopping). Then 6 months of oral suppression at 300 mg/m²/dose TID.</td></tr>
+    <tr><td>Syphilis</td><td>Rising in Canada. Aqueous crystalline penicillin G 50,000 U/kg IV q12h for the first 7 days, then q8h, for 10 days in total.</td></tr>
+    <tr><td>CMV</td><td>Urine or saliva PCR within 21 days. For moderate-to-severe symptomatic disease, valganciclovir 16 mg/kg PO BID for 6 months, starting within the first month.</td></tr>
+    <tr><td>Early-onset sepsis</td><td>Risk factors: GBS without adequate prophylaxis, ROM ≥18 h, maternal fever or intraamniotic infection, prematurity. Empiric ampicillin plus gentamicin.</td></tr>
+  </tbody></table>
+
+  <h3>Metabolic, endocrine, hematology</h3>
+  <table class="stack"><thead><tr><th>Topic</th><th>Must know</th></tr></thead><tbody>
+    <tr><td>Hypoglycemia (CPS)</td><td>Treat below 2.6 mmol/L in the first 72 h, and aim for &gt;3.3 mmol/L after 72 h. Dextrose gel 40% 0.5 mL/kg.</td></tr>
+    <tr><td>Hyperammonemia</td><td>Stop protein, give high-rate glucose, start scavengers and arginine, and call for dialysis early (&gt;500 µmol/L or rising).</td></tr>
+    <tr><td>CAH</td><td>21-hydroxylase; 17-OHP after 24–48 h; salt-wasting at days 7–14.</td></tr>
+    <tr><td>FNAIT</td><td>HPA-1a; urgent head ultrasound; platelets and IVIG 1 g/kg; maternal IVIG in later pregnancies.</td></tr>
+    <tr><td>Metabolic bone</td><td>ALP &gt;800–900 IU/L and phosphate &lt;1.8 mmol/L should raise concern.</td></tr>
+  </tbody></table>
+
+  <h3>Perinatal and newborn care</h3>
+  <table class="stack"><thead><tr><th>Topic</th><th>Must know</th></tr></thead><tbody>
+    <tr><td>Periviable counselling</td><td>The CPS prognosis-based approach weighs GA with EFW, steroids, singleton vs multiple, fetal status and anomalies, and place of birth.</td></tr>
+    <tr><td>Antenatal steroids</td><td>SOGC: 24+0 to 34+6 weeks when birth is expected within 7 days; individualize at 22–23 weeks. Late preterm risk: neonatal hypoglycemia.</td></tr>
+    <tr><td>MgSO₄</td><td>SOGC: neuroprotection for imminent birth at ≤33+6 weeks (check the current guideline). Reduces CP.</td></tr>
+    <tr><td>Vitamin K</td><td>Single IM dose: 0.5 mg if ≤1500 g, 1.0 mg if &gt;1500 g.</td></tr>
+    <tr><td>NAS/NOWS</td><td>Eat, Sleep, Console: eats well, sleeps ≥1 h, consoled within 10 min. Rooming in and non-drug care come first.</td></tr>
+    <tr><td>ROP (CPS)</td><td>October 2026 statement: screen if birth weight &lt;1200 g or GA &lt;30+0 weeks, plus infants at 30+0 to 31+6 weeks who are at risk (weight gain &lt;20 g/day from day 7 to 28, inotropes or vasopressors, or ventriculomegaly). First exam at 31 weeks PMA or 4 weeks of age, whichever is later. Treat type 1 or aggressive ROP within 48–72 h with laser or anti-VEGF. Classify with ICROP3. Eye review at 6–9 months corrected age.</td></tr>
+    <tr><td>Resuscitation</td><td>Compressions if HR &lt;60 after 30 s of effective PPV; 3:1; FiO₂ 1.0. IV epinephrine 0.02 mg/kg (0.01–0.03) of 0.1 mg/mL. NS 10 mL/kg.</td></tr>
+  </tbody></table>
+
+  <div id="guide-more"></div>
+
+  <h3>Biostatistics and QI formula sheet</h3>
+  <div class="formula">
+    <div>Sensitivity = TP ÷ (TP + FN) · Specificity = TN ÷ (TN + FP)</div>
+    <div>PPV = TP ÷ (TP + FP) · NPV = TN ÷ (TN + FN)</div>
+    <div>ARR = control risk − treated risk · RRR = ARR ÷ control risk · NNT = 1 ÷ ARR</div>
+    <div>OI = MAP × FiO₂ × 100 ÷ PaO₂</div>
+    <div>Run chart: shift = 6+ points on one side of the median; trend = 5+ points rising or falling</div>
+  </div>
+  <h3>Canadian systems knowledge</h3>
+  <p>Know the Canadian Neonatal Network and EPIQ, the Canadian Neonatal Follow-Up Network and its sNDI definition, Family Integrated Care (FICare), regionalized levels of care, and the fact that substitute decision-making laws vary by province.</p>
+
+  <h3>Resources</h3>
+  <ul class="tight">
+    <li><b>Royal College:</b> the NPM Exam Format document, the sample written exam and the current NPM Competencies, all on the Information by Discipline page.</li>
+    <li><b>CPS statements:</b> see the CPS statements tab for a digest of each one. Fetus and Newborn Committee highlights: periviable birth, hypoglycemia, ROP, NAS/NOWS, pain, vitamin K, CCHD screening, EOS, hyperbilirubinemia.</li>
+    <li><b>Other Canadian sources:</b> SOGC guidelines, Canadian NRP updates and CNN annual reports.</li>
+    <li><b>Questions:</b> Questions From NeoReviews, Volumes 1 and 2 (AAP), and NeoReviews self-assessment. These follow the ABP blueprint, so check management answers against CPS guidance.</li>
+    <li><b>Royal College sample textbooks:</b> Polin, Fetal and Neonatal Physiology; Gleason and Devaskar, Avery’s Diseases of the Newborn; Jones, Smith’s Recognizable Patterns of Human Malformation; Gomella’s Neonatology; Martin, Fanaroff and Walsh, Neonatal-Perinatal Medicine; Brodsky and Martin, Neonatology Review; Davies, Antenatal Consults; Volpe’s Neurology of the Newborn.</li>
+    <li><b>Royal College sample journals:</b> Clinics in Perinatology, NeoReviews and Neonatology, plus the CPS statements.</li>
+    <li><b>Also useful:</b> Cloherty and Stark’s Manual of Neonatal Care, Avery’s Neonatology Board Review, the Textbook of Neonatal Resuscitation (9th edition), the Toronto residents’ handbook, the Workbook in Practical Neonatology, and 50 Studies Every Neonatologist Should Know.</li>
+  </ul>
+  <div class="note">Avoid exam “recall” banks. Sharing or relying on remembered exam items breaches Royal College confidentiality and can put your result at risk. The topic map in this tool lists subjects only, and every question here is newly written.</div>
+</section>
+
+<section id="v-plan" hidden>
+  <h2 class="t">Twelve-week plan</h2>
+  <p class="lead">One system per block, with a practice paper every few weeks so you find your weak areas early. Use the topic map to decide what to read first, do the matching system drill at the end of each block, and rework the calculations sheet weekly.</p>
+  <table class="stack"><thead><tr><th>Weeks</th><th>Focus</th><th>Practice</th></tr></thead><tbody>
+    <tr><td>1–2</td><td>Respiratory, resuscitation and NRP, delivery room</td><td>Read the official sample paper; do 10 NeoReviews SAQs a day</td></tr>
+    <tr><td>3–4</td><td>Cardiology, transition, PDA, PPHN, hemodynamics</td><td>Paper 1, untimed and open-book</td></tr>
+    <tr><td>5–6</td><td>Neurology (HIE, IVH/PVL, seizures), follow-up</td><td>Review your Paper 1 errors</td></tr>
+    <tr><td>7</td><td>Infection and immunology</td><td>MCQ drill</td></tr>
+    <tr><td>8</td><td>GI/NEC, nutrition, bilirubin, bone health</td><td>Paper 2, timed</td></tr>
+    <tr><td>9</td><td>Endocrine, IEM, renal, fluids, genetics</td><td>Redo the MCQ drill</td></tr>
+    <tr><td>10</td><td>MFM, transport, ethics and law, palliative care</td><td>Read every CPS Fetus and Newborn statement</td></tr>
+    <tr><td>11</td><td>Biostatistics, epidemiology, QI, CanMEDS roles</td><td>Paper 3 under exam conditions</td></tr>
+    <tr><td>12</td><td>Weak areas only; dose and threshold flashcards</td><td>Reset and redo every question you got wrong</td></tr>
+  </tbody></table>
+</section>
+
+<section id="v-cps" hidden></section>
+<section id="v-gen" hidden></section>
+<section id="v-topics" hidden></section>
+<section id="v-calc" hidden></section>
+<section id="v-drills" hidden></section>
+<section id="v-exam" hidden></section>
+<section id="v-mcq" hidden></section>
+</div>
+</main>
+<footer><div class="wrap">Practice material written for self-study. These are not Royal College questions. Your answers, marks and timers are kept in this browser only.</div></footer>
+<script src="drills.js"></script>
+<script src="cps.js"></script>
+<script src="more.js"></script>
+
+<script>
+{
+const A=(m,a,any=true)=>({m,a,any});
+const EX=[
+{title:"Paper 1",qs:[
+{s:"A 26+2-week infant on CPAP 6 cm H₂O needs FiO₂ 0.40 at 2 hours of age.",p:[
+["List THREE methods of surfactant administration.",A(3,["INSURE (intubate, give surfactant, extubate to CPAP)","LISA/MIST via a thin catheter","Via ETT in a ventilated infant","Laryngeal mask airway","Aerosolized or nebulized (investigational)"])],
+["List TWO advantages of LISA over INSURE.",A(2,["Less mechanical ventilation in the first 72 h","Lower combined death or BPD","Avoids positive-pressure ventilation through an ETT","Possibly less severe IVH"])]]},
+{s:"Caffeine for apnea of prematurity.",p:[
+["List FOUR outcomes improved by caffeine in the CAP trial.",A(4,["Less BPD","Earlier extubation (about 1 week)","Fewer PDA treatments","Less severe ROP","Less CP and cognitive delay at 18–21 months","Better motor function at 11 years"])],
+["Give the loading and maintenance dose of caffeine citrate.",A(2,["Load 20 mg/kg","Maintenance 5–10 mg/kg once daily"],false)]]},
+{s:"A 39-week infant is born after a cord prolapse. Cord pH is 6.88 and there is moderate encephalopathy at 2 hours.",p:[
+["List THREE criteria showing perinatal asphyxia that make an infant eligible for cooling.",A(3,["pH ≤7.0 within 60 min","Base deficit ≥16 mmol/L","10-minute Apgar ≤5","Ongoing ventilation at 10 minutes","Acute perinatal event (some protocols, when no gas is available)"])],
+["State the target core temperature and the duration of therapy.",A(2,["33.5 °C (range 33–34)","72 hours"],false)],
+["List THREE adverse effects of therapeutic hypothermia.",A(3,["Sinus bradycardia","Thrombocytopenia or coagulopathy","Hypotension","Subcutaneous fat necrosis (with hypercalcemia)","Prolonged drug clearance","Worsening PPHN"])]]},
+{s:"A term infant with meconium aspiration is on MAP 15 cm H₂O and FiO₂ 1.0, with PaO₂ 50 mmHg.",p:[
+["Calculate the oxygenation index.",A(1,["OI = (15 × 1.0 × 100) ÷ 50 = 30, which is severe"],false)],
+["List FOUR therapies for PPHN other than mechanical ventilation.",A(4,["iNO 20 ppm","Surfactant (for parenchymal disease)","Milrinone","Sildenafil","Vasopressin or norepinephrine","Sedation; avoid hyperoxia and alkalosis","Correct acidosis and hypocalcemia","ECMO"])]]},
+{s:"Retinopathy of prematurity.",p:[
+["State the CPS criteria for ROP screening.",A(2,["GA <30+0 weeks or birth weight <1200 g (CPS, October 2026)","Also 30+0 to 31+6 weeks if at risk: poor weight gain, inotropes or vasopressors, ventriculomegaly"],false)],
+["State when the first exam should be done.",A(1,["At 31 weeks PMA or 4 weeks chronological age, whichever is later"],false)],
+["List THREE risk factors for severe ROP other than GA and birth weight.",A(3,["Oxygen exposure or fluctuating saturations","Sepsis","Poor postnatal weight gain","Hyperglycemia","Transfusions","Male sex","Multiple gestation"])]]},
+{s:"You are counselling parents at 23+3 weeks.",p:[
+["Under the CPS prognosis-based approach, list FOUR factors besides gestational age that affect prognosis.",A(4,["Estimated fetal weight","Antenatal corticosteroids","Singleton vs multiple pregnancy","Fetal status and ultrasound anomalies","Place of birth (inborn tertiary vs outborn)","Sex"])]]},
+{s:"A new sepsis screening test gives: TP 90, FN 10, FP 30, TN 870.",p:[
+["Calculate sensitivity.",A(1,["90 ÷ 100 = 90%"],false)],["Calculate specificity.",A(1,["870 ÷ 900 = 96.7%"],false)],
+["Calculate PPV.",A(1,["90 ÷ 120 = 75%"],false)],["Calculate NPV.",A(1,["870 ÷ 880 = 98.9%"],false)]]},
+{s:"A 28-week infant on day 12 develops abdominal distension and bloody stools.",p:[
+["List FOUR radiographic findings of NEC.",A(4,["Pneumatosis intestinalis","Portal venous gas","Pneumoperitoneum (football or Rigler sign)","Fixed dilated loop","Dilated loops or ileus","Bowel wall thickening","Gasless abdomen or ascites"])],
+["List THREE indications for surgery.",A(3,["Pneumoperitoneum","Deterioration despite maximal medical therapy","Fixed loop or abdominal mass","Abdominal wall erythema","Positive paracentesis"])],
+["List THREE strategies shown to reduce NEC risk.",A(3,["Exclusive human milk (maternal or donor)","Probiotics","Standardized feeding protocol","Avoid prolonged empiric antibiotics","Avoid H₂ blockers or PPIs","Antenatal steroids"])]]},
+{s:"Neonatal herpes simplex virus infection.",p:[
+["List the THREE clinical categories of neonatal HSV.",A(3,["Skin-eye-mouth disease","CNS disease","Disseminated disease"],false)],
+["Give the acyclovir dose and the treatment duration for CNS disease.",A(2,["60 mg/kg/day IV divided q8h","21 days; repeat CSF PCR before stopping"],false)],
+["State the follow-up therapy and its duration.",A(1,["Oral acyclovir 300 mg/m²/dose TID for 6 months"],false)]]},
+{s:"A mother had no prenatal care, and her RPR is 1:64 at delivery.",p:[
+["List FOUR clinical features of early congenital syphilis.",A(4,["Rhinitis (snuffles)","Hepatosplenomegaly","Rash on the palms and soles, maculopapular or desquamating","Osteochondritis or periostitis with pseudoparalysis","Jaundice or hepatitis","Thrombocytopenia or anemia","Hydrops","Lymphadenopathy"])],
+["State the treatment for proven or highly probable disease, with drug and duration.",A(2,["Aqueous crystalline penicillin G 50,000 U/kg IV q12h for the first 7 days, then q8h","10 days in total"],false)]]},
+{s:"Neonatal hypoglycemia.",p:[
+["List FOUR groups of newborns who should be screened.",A(4,["Preterm (<37 weeks)","SGA","LGA","Infant of a diabetic mother","Perinatal asphyxia or stress","Maternal beta-blocker use"])],
+["State the CPS intervention threshold in the first 72 hours.",A(1,["2.6 mmol/L"],false)],
+["List THREE causes of persistent hypoglycemia.",A(3,["Hyperinsulinism","Hypopituitarism","Cortisol deficiency","Fatty acid oxidation defect","Glycogen storage disease","Galactosemia","Beckwith-Wiedemann syndrome"])]]},
+{s:"CCHD pulse oximetry screening.",p:[
+["State the pass and fail criteria.",A(2,["Pass: ≥95% in the right hand or a foot, with a difference ≤3%","Fail: <90% at any site (90–94% or a difference >3% needs a repeat)"],false)],
+["List TWO lesions commonly missed by the screen.",A(2,["Coarctation of the aorta","Interrupted aortic arch","TAPVR without obstruction","Some truncus arteriosus"])]]},
+{s:"You are flying a ventilated infant who has an untreated small pneumothorax.",p:[
+["List THREE physiological effects of altitude that affect transport.",A(3,["Trapped gas expands (Boyle’s law): pneumothorax, gastric distension, ETT cuff","Lower partial pressure of O₂, so FiO₂ needs to rise","Cold stress","Noise and vibration","Acceleration and deceleration forces"])]]},
+{s:"Your unit wants to reduce CLABSI.",p:[
+["Define, with one example each, an outcome, a process and a balancing measure.",A(3,["Outcome: CLABSI per 1000 line-days","Process: % of insertions with full checklist compliance","Balancing: e.g. peripheral IV extravasation injuries or unplanned line removals"],false)]]},
+{s:"Bronchopulmonary dysplasia.",p:[
+["List FIVE evidence-based strategies to reduce BPD in extremely preterm infants.",A(5,["Antenatal steroids","Primary CPAP","LISA","Caffeine","Volume-targeted ventilation","Low-dose dexamethasone (DART) if ventilator-dependent","Prophylactic hydrocortisone (PREMILOC)","IM vitamin A","Avoid hyperoxia and excess fluid","Human milk"])]]},
+{s:"Antenatal magnesium sulfate.",p:[
+["State the indication for neuroprotection.",A(1,["Imminent preterm birth at ≤33+6 weeks (SOGC; check the current guideline)"],false)],
+["List TWO neonatal benefits or outcomes it affects.",A(2,["Less cerebral palsy","Less moderate-to-severe motor dysfunction","No increase in mortality"])]]}
+]},
+{title:"Paper 2",qs:[
+{s:"A term infant becomes lethargic on day 3. Ammonia is 650 µmol/L.",p:[
+["List FOUR initial management steps.",A(4,["Stop protein","IV glucose ≥10 mg/kg/min (with insulin if needed)","Nitrogen scavengers (sodium benzoate or phenylacetate)","IV arginine","Urgent hemodialysis or CRRT","Airway support","Consult metabolic genetics","Carnitine (for organic acidemia)"])],
+["List THREE investigations that help distinguish a urea cycle defect from an organic acidemia.",A(3,["Blood gas and anion gap","Ketones","Lactate","Plasma amino acids (citrulline)","Urine organic acids","Urine orotic acid","Acylcarnitine profile"])]]},
+{s:"A 46,XX infant has virilized genitalia.",p:[
+["Name the most likely enzyme deficiency.",A(1,["21-hydroxylase deficiency"],false)],
+["Name the diagnostic test.",A(1,["Serum 17-hydroxyprogesterone, ideally after 24–48 h"],false)],
+["List THREE features of a salt-wasting crisis and state its typical timing.",A(3,["Hyponatremia","Hyperkalemia","Hypoglycemia","Metabolic acidosis","Dehydration or shock","Vomiting and poor feeding","Timing: typically days 7–14"])]]},
+{s:"A well-appearing term infant has petechiae and platelets of 15 × 10⁹/L. The mother’s platelet count is normal.",p:[
+["Name the most likely diagnosis and the most common antigen involved.",A(2,["FNAIT","HPA-1a"],false)],
+["List THREE immediate management steps.",A(3,["Urgent head ultrasound","Platelet transfusion (random donor at first; HPA-negative if available)","IVIG 1 g/kg","Parental platelet antigen typing and maternal antibody testing"])],
+["State the management for future pregnancies.",A(1,["Antenatal maternal IVIG, with or without steroids, at a fetal medicine centre"],false)]]},
+{s:"Neonatal polycythemia.",p:[
+["Define it.",A(1,["Venous hematocrit >0.65"],false)],
+["List THREE complications.",A(3,["Hypoglycemia","Hyperbilirubinemia","Respiratory distress or PPHN","Thrombocytopenia","NEC","Stroke or seizures","Renal vein thrombosis"])],
+["State the treatment for symptomatic infants.",A(1,["Partial exchange transfusion with normal saline"],false)]]},
+{s:"Hyperbilirubinemia.",p:[
+["List FOUR risk factors for severe hyperbilirubinemia.",A(4,["Isoimmune hemolysis (ABO or Rh)","G6PD deficiency","GA 35–37 weeks","Cephalohematoma or significant bruising","Sibling who needed phototherapy","Exclusive breastfeeding with poor intake","East Asian ancestry","Jaundice in the first 24 h"])],
+["List THREE clinical features of acute bilirubin encephalopathy.",A(3,["Lethargy and hypotonia, then hypertonia","Opisthotonos or retrocollis","High-pitched cry","Poor suck","Fever","Seizures"])]]},
+{s:"Congenital CMV.",p:[
+["List FOUR features of symptomatic congenital CMV.",A(4,["SGA","Microcephaly","Petechiae or blueberry muffin rash","Hepatosplenomegaly","Jaundice or hepatitis","Thrombocytopenia","Chorioretinitis","Periventricular calcifications","Sensorineural hearing loss"])],
+["State the diagnostic test and its time window.",A(2,["Urine or saliva CMV PCR","Within the first 21 days of life"],false)],
+["State the treatment: drug, dose, duration and when to start.",A(2,["Valganciclovir 16 mg/kg PO BID","For 6 months, started within the first month (moderate-to-severe disease)"],false)]]},
+{s:"Nutrition in VLBW infants.",p:[
+["State the enteral protein and energy targets for a growing VLBW infant.",A(2,["Protein 3.5–4.5 g/kg/day","Energy 110–135 kcal/kg/day"],false)],
+["List FOUR benefits of human milk for preterm infants.",A(4,["Less NEC","Less late-onset sepsis","Less severe ROP","Better neurodevelopment","Better feeding tolerance","Less BPD"])]]},
+{s:"Metabolic bone disease of prematurity.",p:[
+["List THREE risk factors.",A(3,["Extreme prematurity","Prolonged PN","Unfortified human milk","Diuretics or steroids","Immobility","Cholestasis"])],
+["Name TWO screening markers and the levels that raise concern.",A(2,["ALP >800–900 IU/L","Serum phosphate <1.8 mmol/L"],false)]]},
+{s:"An infant has trisomy 21.",p:[
+["List FOUR screening investigations or assessments in the neonatal period.",A(4,["Echocardiogram","CBC","Thyroid screen","Hearing screen","Red reflex (cataract)","Assess for GI atresia or Hirschsprung disease"])],
+["Name the hematologic condition specific to this group and the gene involved.",A(2,["Transient abnormal myelopoiesis","GATA1"],false)]]},
+{s:"Duct-dependent congenital heart disease.",p:[
+["List THREE duct-dependent systemic lesions and THREE duct-dependent pulmonary lesions.",A(6,["Systemic: HLHS, critical coarctation, interrupted aortic arch, critical aortic stenosis","Pulmonary: pulmonary atresia with intact septum, critical pulmonary stenosis, tricuspid atresia, severe tetralogy of Fallot"])],
+["List THREE adverse effects of PGE₁.",A(3,["Apnea","Fever","Hypotension or flushing","Cortical hyperostosis or gastric outlet obstruction (prolonged use)"])]]},
+{s:"A fetus has bilateral hydronephrosis.",p:[
+["List THREE antenatal ultrasound findings suggesting posterior urethral valves.",A(3,["Bilateral hydroureteronephrosis","Thick-walled, distended bladder","Keyhole sign","Oligohydramnios","Echogenic kidneys or urinoma"])],
+["List TWO immediate postnatal steps.",A(2,["Bladder catheter drainage","Renal and bladder ultrasound","VCUG","Monitor creatinine and electrolytes (post-obstructive diuresis)","Urology referral for valve ablation"])]]},
+{s:"Neonatal seizures.",p:[
+["List FOUR causes.",A(4,["HIE","Arterial ischemic stroke","Intracranial hemorrhage","Meningitis or encephalitis","Hypoglycemia","Hypocalcemia or hypomagnesemia","IEM including pyridoxine-dependent epilepsy","Genetic epilepsy (KCNQ2, SCN2A)"])],
+["State the first-line drug and dose.",A(1,["Phenobarbital 20 mg/kg IV"],false)],
+["List TWO second-line drugs.",A(2,["Levetiracetam","Fosphenytoin or phenytoin","Midazolam","Lidocaine"])]]},
+{s:"An opioid-exposed newborn is rooming in.",p:[
+["List the THREE Eat, Sleep, Console criteria.",A(3,["Eats well (effective breastfeeding or adequate volume)","Sleeps ≥1 hour","Can be consoled within 10 minutes"],false)],
+["List THREE non-pharmacological interventions.",A(3,["Rooming in","Skin-to-skin","Breastfeeding when appropriate","Low-stimulation environment","Parental presence","Swaddling","On-demand feeding"])],
+["Name ONE first-line drug.",A(1,["Oral morphine or methadone"])]]},
+{s:"A fetus has a left CDH.",p:[
+["List THREE antenatal prognostic markers.",A(3,["Observed-to-expected LHR","Liver herniation","Right-sided defect","Associated anomalies or karyotype"])],
+["List FOUR delivery room steps.",A(4,["Immediate intubation","No bag-mask ventilation","Gastric decompression with a large-bore tube","Gentle ventilation (PIP ≤25)","Accept preductal SpO₂ 80–95% early on","Pre- and post-ductal oximetry","Venous and arterial access","Avoid hyperventilation"])]]},
+{s:"VACTERL association.",p:[
+["Name SIX of the seven components.",A(6,["Vertebral anomalies","Anorectal malformation","Cardiac defects","Tracheo-esophageal fistula","Esophageal atresia","Renal anomalies","Limb (radial) defects"])]]},
+{s:"In a randomized trial the outcome occurs in 20% of controls and 15% of the treated group.",p:[
+["Calculate the absolute risk reduction.",A(1,["20% − 15% = 5%"],false)],["Calculate the relative risk reduction.",A(1,["5 ÷ 20 = 25%"],false)],["Calculate the number needed to treat.",A(1,["1 ÷ 0.05 = 20"],false)]]}
+]},
+{title:"Paper 3",qs:[
+{s:"A 38-week infant is apneic at birth. After 30 seconds of effective PPV the heart rate is 50.",p:[
+["State the next step, the compression-to-ventilation ratio and the FiO₂.",A(3,["Start chest compressions (consider intubation)","3:1","FiO₂ 1.0"],false)],
+["State the IV epinephrine dose and concentration.",A(2,["0.02 mg/kg IV (0.01–0.03), repeat every 3–5 min","0.1 mg/mL (1:10,000)"],false)],
+["State the volume expander and dose.",A(1,["Normal saline 10 mL/kg (or O-negative blood)"],false)]]},
+{s:"Delayed cord clamping.",p:[
+["List THREE benefits in preterm infants.",A(3,["Lower mortality","Fewer transfusions","Higher hematocrit and iron stores","Better hemodynamic stability","Possibly less IVH"])],
+["List TWO situations where it may be deferred.",A(2,["Infant needs immediate resuscitation","Abruption or bleeding previa","Monochorionic twins (relative)","Maternal instability"])]]},
+{s:"Antenatal corticosteroids.",p:[
+["State the SOGC gestational window.",A(1,["24+0 to 34+6 weeks when birth is expected within 7 days; individualize at 22–23 weeks"],false)],
+["List THREE neonatal benefits.",A(3,["Less RDS","Less IVH","Less NEC","Lower mortality","Less respiratory support"])],
+["Name ONE neonatal risk in the late preterm period.",A(1,["Neonatal hypoglycemia"])]]},
+{s:"Pregestational maternal diabetes.",p:[
+["List FIVE neonatal complications.",A(5,["Congenital anomalies (cardiac, caudal regression, NTD)","Macrosomia or birth trauma","Hypoglycemia","RDS","Hypertrophic cardiomyopathy","Polycythemia","Hyperbilirubinemia","Hypocalcemia or hypomagnesemia","Small left colon"])]]},
+{s:"A monochorionic twin pregnancy is complicated by TTTS.",p:[
+["List TWO complications in the donor twin.",A(2,["Anemia","Growth restriction","Hypovolemia or hypotension","Pulmonary hypoplasia from oligohydramnios","Renal impairment"])],
+["List TWO complications in the recipient twin.",A(2,["Polycythemia or hyperviscosity","Cardiomyopathy or heart failure","RV outflow obstruction","Hydrops","Hyperbilirubinemia"])],
+["Name the definitive fetal therapy.",A(1,["Fetoscopic laser ablation of placental anastomoses"],false)]]},
+{s:"Neurodevelopmental follow-up.",p:[
+["List FOUR components of significant neurodevelopmental impairment (sNDI) in Canadian follow-up.",A(4,["CP with GMFCS 3–5","Bayley composite <70","Hearing loss needing aids or cochlear implant","Bilateral visual impairment"],false)],
+["Explain why corrected age is used, and until what age.",A(2,["Adjusts for prematurity when judging development and growth","Used until at least 3 years after extremely preterm birth (CPS)"],false)]]},
+{s:"Intraventricular hemorrhage.",p:[
+["List the Papile grades.",A(4,["I: germinal matrix only","II: IVH without ventricular dilatation","III: IVH with ventricular dilatation","IV: periventricular hemorrhagic infarction"],false)],
+["List THREE strategies to reduce IVH.",A(3,["Antenatal steroids","Delivery in a tertiary centre","Delayed cord clamping","Midline head position","Avoid rapid boluses and CO₂ swings","Gentle handling"])]]},
+{s:"Patent ductus arteriosus.",p:[
+["List THREE drug options with doses.",A(3,["Ibuprofen 10 mg/kg, then 5 mg/kg at 24 and 48 h","Indomethacin 0.2 mg/kg, then 0.1–0.25 mg/kg × 2","Acetaminophen 15 mg/kg q6h for 3–7 days"],false)],
+["List THREE contraindications to NSAIDs.",A(3,["Active bleeding","Platelets <50 × 10⁹/L","NEC or suspected NEC","Renal impairment or oliguria","Concurrent steroids (SIP risk)","Duct-dependent lesion"])],
+["List TWO echo markers of a hemodynamically significant duct.",A(2,["Ductal diameter >1.5 mm","LA:Ao >1.5","Reversed diastolic flow in descending aorta or mesenteric artery","Pulsatile unrestrictive left-to-right flow"])]]},
+{s:"Early-onset sepsis.",p:[
+["List FOUR risk factors.",A(4,["GBS without adequate intrapartum prophylaxis","ROM ≥18 h","Maternal fever ≥38 °C or intraamniotic infection","Preterm birth","Previous infant with GBS disease","GBS bacteriuria"])],
+["State the empiric antibiotic regimen.",A(1,["Ampicillin plus gentamicin"],false)]]},
+{s:"Newborn hearing.",p:[
+["List FOUR risk factors for permanent hearing loss.",A(4,["Family history","NICU >5 days, ECMO or ototoxic drugs","Congenital CMV or other TORCH","Craniofacial anomalies","Syndrome linked to hearing loss","Hyperbilirubinemia needing exchange","Bacterial meningitis"])]]},
+{s:"A fetus has a life-limiting condition.",p:[
+["List FOUR elements of a perinatal palliative birth plan.",A(4,["Agreed goals of care","Delivery room plan (comfort care, no resuscitation)","Symptom management","Feeding and hydration plan","Memory-making, spiritual and cultural care","Location of care","Bereavement follow-up","Clear team communication"])]]},
+{s:"Aminoglycoside safety.",p:[
+["Name the mitochondrial variant linked to aminoglycoside ototoxicity.",A(1,["m.1555A>G (MT-RNR1)"],false)],
+["List TWO ways to monitor gentamicin safety.",A(2,["Trough levels to adjust the interval","Renal function","Hearing screen before discharge"])]]},
+{s:"A pleural effusion develops after cardiac surgery.",p:[
+["State TWO pleural fluid findings that confirm chylothorax.",A(2,["Triglycerides >1.1 mmol/L (when enterally fed)","Lymphocytes >80% of cells"],false)],
+["List THREE management steps.",A(3,["Drainage","MCT formula or fat-free human milk","PN if refractory","Octreotide","Replace albumin, immunoglobulin and electrolytes","Pleurodesis or duct ligation if refractory"])]]},
+{s:"Non-immune hydrops fetalis.",p:[
+["List SIX causes from different categories.",A(6,["Cardiac: tachyarrhythmia or structural CHD","Chromosomal: Turner or trisomies","Hematologic: alpha-thalassemia major","Infectious: parvovirus B19, CMV, syphilis","Thoracic: CPAM, CDH, chylothorax","Twin: TTTS","Lymphatic dysplasia","Metabolic: lysosomal storage disease"])]]},
+{s:"Quality improvement.",p:[
+["List FOUR rules for detecting non-random variation on a run chart.",A(4,["Shift: 6+ points on one side of the median","Trend: 5+ points all rising or falling","Too many or too few runs","Astronomical data point"],false)],
+["Name the four stages of a PDSA cycle.",A(1,["Plan, Do, Study, Act"],false)]]},
+{s:"Family-centred care.",p:[
+["Name the Canadian-developed model in which parents are primary caregivers in the NICU.",A(1,["Family Integrated Care (FICare)"],false)],
+["List THREE outcomes it improved in its multicentre trial.",A(3,["Better weight gain","More exclusive breast milk feeding at discharge","Lower parental stress and anxiety"],false)]]}
+]}];
+
+window.NPM_EX=EX;
+const MCQ=[
+["An asymptomatic at-risk infant is 20 hours old. Below which glucose does the CPS recommend intervention?",["1.8 mmol/L","2.0 mmol/L","2.6 mmol/L","3.3 mmol/L"],2,"In the first 72 hours the CPS threshold is 2.6 mmol/L. After 72 hours, aim for more than 3.3 mmol/L."],
+["What vitamin K dose should a 1200 g infant receive?",["0.5 mg IM","1.0 mg IM","2 mg oral","0.3 mg/kg IV"],0,"The CPS dose is 0.5 mg IM for infants ≤1500 g and 1.0 mg IM for those over 1500 g."],
+["What is the target core temperature for therapeutic hypothermia?",["32.0 °C","33.5 °C","34.5 °C","35.5 °C"],1,"The target is 33.5 °C (range 33–34) for 72 hours, followed by rewarming at no more than 0.5 °C per hour."],
+["A CCHD screen at 26 h shows 93% in the right hand and 94% in a foot. What next?",["Pass","Fail: urgent echo","Repeat the screen","Repeat at 72 h only if symptomatic"],2,"A reading of 90–94%, or a difference above 3%, calls for a repeat screen."],
+["MAP is 12 cm H₂O, FiO₂ 0.8 and PaO₂ 40 mmHg. What is the OI?",["12","19","24","32"],2,"OI = 12 × 0.8 × 100 ÷ 40 = 24."],
+["Which infant meets CPS criteria for ROP screening?",["32+0 weeks, 1400 g","31+2 weeks, 1180 g","33+5 weeks, 1600 g","31+0 weeks, 1300 g, well"],1,"The October 2026 CPS statement screens infants under 1200 g or under 30+0 weeks, and at-risk infants at 30+0 to 31+6 weeks. A birth weight of 1180 g qualifies even at 31+2 weeks."],
+["How long is IV acyclovir given for CNS HSV?",["10 days","14 days","21 days","6 weeks"],2,"CNS and disseminated disease are treated for 21 days, and skin-eye-mouth disease for 14 days."],
+["By when must congenital CMV be confirmed by PCR?",["7 days","14 days","21 days","6 weeks"],2,"After 21 days, a positive test cannot separate congenital from postnatal infection."],
+["What is the loading dose of caffeine citrate?",["5 mg/kg","10 mg/kg","20 mg/kg","40 mg/kg"],2,"Load with 20 mg/kg, then give 5–10 mg/kg once daily."],
+["What is the IV epinephrine dose in neonatal resuscitation?",["0.001 mg/kg","0.02 mg/kg","0.1 mg/kg","1 mg/kg"],1,"Give 0.02 mg/kg IV (range 0.01–0.03) of the 0.1 mg/mL solution."],
+["The control event rate is 30% and the treated rate is 20%. What is the NNT?",["3","5","10","20"],2,"ARR = 10%, so NNT = 1 ÷ 0.10 = 10."],
+["Which antigen most often causes FNAIT?",["HPA-1a","HPA-5b","HLA-B27","HPA-15"],0,"HPA-1a accounts for most cases in white populations."],
+["Transient abnormal myelopoiesis in trisomy 21 involves which gene?",["RUNX1","GATA1","JAK2","CEBPA"],1,"It is caused by acquired GATA1 mutations."],
+["Which variant predisposes to aminoglycoside ototoxicity?",["m.3243A>G","m.1555A>G","m.8344A>G","m.11778G>A"],1,"The variant is m.1555A>G in MT-RNR1."],
+["Which pleural triglyceride level confirms chylothorax in a fed infant?",[">0.5 mmol/L",">1.1 mmol/L",">2.5 mmol/L",">5.0 mmol/L"],1,"Look for triglycerides above 1.1 mmol/L with more than 80% lymphocytes."],
+["What is the SOGC window for antenatal corticosteroids?",["22+0 to 32+6","23+0 to 33+6","24+0 to 34+6","24+0 to 36+6"],2,"The window is 24+0 to 34+6 weeks when birth is expected within 7 days, individualized at 22–23 weeks."],
+["Under Eat, Sleep, Console, the infant should be consolable within:",["2 minutes","5 minutes","10 minutes","30 minutes"],2,"The criteria are eating well, sleeping at least 1 hour, and being consoled within 10 minutes."],
+["Which step is contraindicated at delivery of an infant with known CDH?",["Immediate intubation","Bag-mask ventilation","Gastric decompression","Preductal oximetry"],1,"Bag-mask ventilation inflates the herniated bowel and compresses the lungs."],
+["Which is the most common adverse effect of PGE₁ at the start of an infusion?",["Hypertension","Apnea","Hypothermia","Bradycardia"],1,"Apnea is the main early risk, so be ready to support the airway, especially for transport."],
+["How is neonatal polycythemia defined?",["Capillary Hct >0.60","Venous Hct >0.65","Venous Hct >0.70","Hb >200 g/L"],1,"The definition uses a venous hematocrit above 0.65."],
+["On a run chart, a shift is:",["5 points rising","6 or more points on one side of the median","2 of 3 points near a limit","1 point outside 3 SD"],1,"A shift is 6 or more consecutive points on one side of the median. A trend is 5 or more points going in one direction."],
+["What is the treatment for proven congenital syphilis?",["Benzathine penicillin, 1 dose","Procaine penicillin, 5 days","Aqueous crystalline penicillin G, 10 days","Ceftriaxone, 7 days"],2,"Give aqueous crystalline penicillin G 50,000 U/kg q12h for the first week of life, then q8h, for 10 days in total."],
+["Up to what gestation does SOGC recommend MgSO₄ for neuroprotection?",["≤29+6","≤31+6","≤33+6","≤36+6"],2,"The current SOGC guideline recommends it up to 33+6 weeks. Check the latest version."],
+["How is subcutaneous fat necrosis after cooling linked to a metabolic problem?",["Hypoglycemia","Hypercalcemia","Hyperkalemia","Hyponatremia"],1,"Fat necrosis can cause delayed hypercalcemia, so check calcium for weeks afterwards."]
+];
+
+let st={ans:{},mk:{},rev:{},start:{},mcq:{}};
+try{const s=JSON.parse(localStorage.getItem("npmPrep")||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("npmPrep",JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=["","ONE","TWO","THREE","FOUR","FIVE","SIX"];
+const parts=e=>EX[e].qs.flatMap((q,qi)=>q.p.map((p,pi)=>({k:e+"-"+qi+"-"+pi,m:p[1].m})));
+const examScore=e=>{const ps=parts(e);let tot=0,got=0,done=0;ps.forEach(p=>{tot+=p.m;if(st.mk[p.k]!=null){got+=st.mk[p.k];done++}});return{tot,got,done,n:ps.length}};
+const mcqScore=()=>{let r=0,d=0;MCQ.forEach((q,i)=>{if(st.mcq[i]!=null){d++;if(st.mcq[i]===q[2])r++}});return{r,d}};
+
+function meters(){
+  const rows=EX.map((x,e)=>{const s=examScore(e);const pct=s.done?Math.round(100*s.got/s.tot):0;
+    return [x.title,pct,s.done?s.got+" / "+s.tot+" marks":"Not started"]});
+  const m=mcqScore();rows.push(["MCQ drill",m.d?Math.round(100*m.r/MCQ.length):0,m.d?m.r+" / "+MCQ.length+" correct":"Not started"]);
+  if(window.npmDrillRow)rows.push(window.npmDrillRow());
+  document.getElementById("meters").innerHTML=rows.map(r=>`<div class="meter"><div class="lab"><b>${r[0]}</b><span>${r[2]}</span></div><div class="bar"><i class="${r[1]>=70?"ok":""}" style="width:${r[1]}%"></i></div></div>`).join("");
+}
+
+let cur=0,tick=null;
+const LIMIT=75*60*1000;
+function clockText(){
+  const s=st.start[cur];if(!s)return"75:00<small>Timer not started</small>";
+  const left=LIMIT-(Date.now()-s);if(left<=0)return"0:00<small>Time is up: finish and mark</small>";
+  const mn=Math.floor(left/60000),sc=Math.floor(left/1000)%60;return mn+":"+String(sc).padStart(2,"0")+"<small>remaining</small>";
+}
+function scoreText(){const s=examScore(cur);if(!s.done)return"Score: not yet marked";const p=Math.round(100*s.got/s.tot);return`Score: ${s.got}/${s.tot} (${p}%) · ${p>=70?"Pass":"Below 70%"}`}
+
+function renderExam(e){
+  cur=e;const x=EX[e];const s=examScore(e);
+  let h=`<h2 class="t">${x.title}</h2><p class="lead">${x.qs.length} questions · ${s.tot} marks · 75 minutes. Answer only the number of items asked: extra answers are not marked. Use SI units. Write your answers first, then open each model answer and mark yourself.</p>
+  <div class="bar-tools"><div class="clock" id="clock">${clockText()}</div><span class="score" id="score">${scoreText()}</span>
+  <button class="pri" data-act="start">${st.start[e]?"Restart timer":"Start timer"}</button><button data-act="revall">Show all answers</button><button data-act="reset">Clear paper</button></div>`;
+  x.qs.forEach((q,qi)=>{
+    h+=`<div class="q"><p class="stem">Q${qi+1}. ${esc(q.s)}</p>`;
+    q.p.forEach((p,pi)=>{const k=e+"-"+qi+"-"+pi,a=p[1],L="abcde"[pi];
+      h+=`<div class="part"><label for="t${k}">${q.p.length>1?L+") ":""}${esc(p[0])} <em>(${a.m} mark${a.m>1?"s":""})</em></label>
+      <textarea id="t${k}" data-k="${k}" placeholder="One answer per line">${esc(st.ans[k]||"")}</textarea>`;
+      if(st.rev[k]){
+        h+=`<div class="key"><p>${a.any&&a.a.length>a.m?"Any "+(words[a.m]||a.m).toLowerCase()+" of:":"Model answer:"}</p><ul>${a.a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+        <div class="row"><span class="mlab">Your mark:</span>${Array.from({length:a.m+1},(_,v)=>`<button class="mk${st.mk[k]===v?" on":""}" data-act="mark" data-k="${k}" data-v="${v}" aria-pressed="${st.mk[k]===v}">${v}</button>`).join("")}</div></div>`;
+      }else h+=`<div class="row"><button data-act="rev" data-k="${k}">Show model answer</button></div>`;
+      h+=`</div>`});
+    h+=`</div>`});
+  document.getElementById("v-exam").innerHTML=h;
+}
+
+function renderMCQ(){
+  const m=mcqScore();
+  let h=`<h2 class="t">Single-best-answer drill</h2><p class="lead">${MCQ.length} questions in the Royal College style: a stem and four options, with one correct answer. Pick one to see the explanation.</p>
+  <div class="bar-tools"><span class="score">${m.r} correct of ${m.d} answered (${MCQ.length} total)</span><button data-act="mreset">Reset drill</button></div>`;
+  MCQ.forEach((q,i)=>{const c=st.mcq[i];
+    h+=`<div class="mcq"><b>${i+1}. ${esc(q[0])}</b><div class="opts">${q[1].map((o,j)=>{let cl="";if(c!=null){if(j===q[2])cl="right";else if(j===c)cl="wrong"}
+      return`<button class="${cl}" data-act="pick" data-i="${i}" data-j="${j}" ${c!=null?"disabled":""}>${"ABCD"[j]}. ${esc(o)}</button>`}).join("")}</div>
+      ${c!=null?`<div class="exp"><b>${c===q[2]?"Correct.":"Not quite."}</b> ${esc(q[3])}</div>`:""}</div>`});
+  document.getElementById("v-mcq").innerHTML=h;
+}
+
+function route(){
+  const h=(location.hash||"#guide").slice(1);
+  const ids={guide:"v-guide",plan:"v-plan",mcq:"v-mcq",topics:"v-topics",calc:"v-calc",drills:"v-drills",cps:"v-cps",generate:"v-gen"};
+  const em=h.match(/^exam-([123])$/);
+  ["v-guide","v-plan","v-exam","v-mcq","v-topics","v-calc","v-drills","v-cps","v-gen"].forEach(id=>document.getElementById(id).hidden=true);
+  if(em){renderExam(+em[1]-1);document.getElementById("v-exam").hidden=false}
+  else if(h==="mcq"){renderMCQ();document.getElementById("v-mcq").hidden=false}
+  else{document.getElementById(ids[h]||"v-guide").hidden=false;if(window.npmMore)window.npmMore(h)}
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(ids[h]||em?h:"guide")));
+  meters();
+}
+
+const main=document.querySelector("main");
+main.addEventListener("input",ev=>{const k=ev.target.dataset.k;if(k&&ev.target.tagName==="TEXTAREA"){st.ans[k]=ev.target.value;save()}});
+let confirmReset=0;
+main.addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="rev"){st.rev[b.dataset.k]=1}
+  else if(a==="mark"){st.mk[b.dataset.k]=+b.dataset.v}
+  else if(a==="revall"){parts(cur).forEach(p=>st.rev[p.k]=1)}
+  else if(a==="start"){st.start[cur]=Date.now()}
+  else if(a==="reset"){if(Date.now()-confirmReset>4000){confirmReset=Date.now();b.textContent="Click again to clear";return}
+    parts(cur).forEach(p=>{delete st.ans[p.k];delete st.mk[p.k];delete st.rev[p.k]});delete st.start[cur]}
+  else if(a==="pick"){st.mcq[b.dataset.i]=+b.dataset.j}
+  else if(a==="mreset"){st.mcq={}}
+  save();const y=scrollY;
+  if(a==="pick"||a==="mreset")renderMCQ();else renderExam(cur);
+  scrollTo(0,y);meters();
+});
+tick=setInterval(()=>{const c=document.getElementById("clock");if(c&&!document.getElementById("v-exam").hidden){c.innerHTML=clockText();const s=document.getElementById("score");if(s)s.textContent=scoreText()}},1000);
+window.npmMeters=meters;addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
